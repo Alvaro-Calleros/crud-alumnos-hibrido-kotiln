@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="fondoAcercaDe">#64FFDA</color>
+    <color name="fondoInicio">#D11AE4</color>
+    <color name="fondoCrud">#0A27C1</color>
+    <color name="fondoLista">#FF9100</color>
+    <color name="fondoSalir">#F50057</color>
+    <color name="fondoContenedor">#FFEA00</color>
+
+
+</resources>

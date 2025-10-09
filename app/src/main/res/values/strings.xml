@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Appunidad02_43_2025_Calleros</string>
+    <string name="stracercade">Acerca de</string>
+    <string name="strInicio">Inicio</string>
+    <string name="strAlumnos">Crud Alumnos</string>
+    <string name="strLista">Lista de Alumnos</string>
+    <string name="strSalir">Salir del App</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
