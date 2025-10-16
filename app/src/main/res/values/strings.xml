@@ -7,4 +7,9 @@
     <string name="strSalir">Salir del App</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="strMatriculaA">Matrícula</string>
+    <string name="strNombreA">Nombre</string>
+    <string name="strDomicilio">Domicilio</string>
 </resources>
