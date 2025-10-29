@@ -1,17 +1,24 @@
 package com.example.appunidad02_43_2025_calleros
 
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.example.appunidad02_43_2025_calleros.database.Alumno
 import com.example.appunidad02_43_2025_calleros.database.AlumnoDB
+
 
 class AlumnosFragment : Fragment() {
     private lateinit var btnGuardar : Button
@@ -26,9 +33,15 @@ class AlumnosFragment : Fragment() {
 
 
     private lateinit var imgFoto : ImageView
-    private lateinit var txtFoto : EditText
 
     private lateinit var db: AlumnoDB
+
+    private lateinit var txtFoto : TextView
+
+    companion object {
+        private const val PICK_IMAGE_REQUEST = 1
+    }
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -73,6 +86,8 @@ class AlumnosFragment : Fragment() {
                 val nombre = txtNombre.text.toString()
                 val domicilio = txtDomicilio.text.toString()
                 val especialidad = txtEspecialidad.text.toString()
+                val foto = imgFoto.tag?.toString() ?: ""
+                txtFoto.text = foto
 
                 // Generar el objeto alumno y asignar los datos
                 val dataAlumno = Alumno().apply {
@@ -80,6 +95,7 @@ class AlumnosFragment : Fragment() {
                     this.nombre = nombre
                     this.domicilio = domicilio
                     this.especialidad = especialidad
+                    this.foto = foto
                 }
                 // validar primero si el alumno ya existe para actualizar datos
                 val alumno : Alumno = db.getAlumno(txtMatricula.text.toString())
@@ -150,12 +166,19 @@ class AlumnosFragment : Fragment() {
                     txtNombre.setText(alumno.nombre)
                     txtDomicilio.setText(alumno.domicilio)
                     txtEspecialidad.setText(alumno.especialidad)
+
+                    Glide.with(requireContext()).load(Uri.parse(alumno.foto)).apply(RequestOptions().override(100,100)).into(imgFoto)
+
+                    imgFoto.tag = alumno.foto
+                    txtFoto.text = imgFoto.tag?.toString()
+
                 } else {
                     Toast.makeText(
                         requireContext(),
                         "No se encotro al alumno",
                         Toast.LENGTH_SHORT
                     ).show()
+
                 }
                 db.close()
             }
@@ -210,6 +233,11 @@ class AlumnosFragment : Fragment() {
 
             }
         }
+        imgFoto.setOnClickListener(View.OnClickListener {
+            val intent = Intent(Intent.ACTION_PICK)
+            intent.type = "image/*" // Nota: el PDF usa "image/ ", pero "image/*" es el estándar para cualquier tipo de imagen.
+            startActivityForResult(intent, PICK_IMAGE_REQUEST)
+        })
         btnLimpiar.setOnClickListener {
             txtNombre.setText("")
             txtMatricula.setText("")
@@ -217,7 +245,31 @@ class AlumnosFragment : Fragment() {
             txtEspecialidad.setText("")
             txtFoto.setText("")
 
+            imgFoto.setImageResource(R.drawable.alumno)
+            imgFoto.tag = null
+
         }
 
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == PICK_IMAGE_REQUEST && resultCode == Activity.RESULT_OK && data != null) {
+            val uri: Uri? = data.data
+            imgFoto.setImageURI(uri)
+            imgFoto.tag = uri.toString()
+            txtFoto.text = imgFoto.tag?.toString()
+        }
+    }
+
+    // Funcion Auxiliar para no mostrar el link completo de la foto a partir de los 15 caracteres por temas de espacio,
+    // La voy a implementar despues
+    fun truncarTexto(texto: String?): String {
+        val longitudMaxima = 15
+        return if (texto != null && texto.length > longitudMaxima) {
+            texto.substring(0, longitudMaxima) + "..."
+        } else {
+            texto ?: ""
+        }
     }
 }
