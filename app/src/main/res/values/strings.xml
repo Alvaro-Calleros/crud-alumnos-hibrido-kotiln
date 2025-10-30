@@ -12,4 +12,9 @@
     <string name="strMatriculaA">Matrícula</string>
     <string name="strNombreA">Nombre</string>
     <string name="strDomicilio">Domicilio</string>
+    <string name="strCarreraA">Carrera</string>
+    <string name="strFotoDes">Foto</string>
+
+
+    <string name="strBuscarA">Buscar Alumno</string>
 </resources>
