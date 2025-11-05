@@ -2,14 +2,12 @@
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cv"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="6dp"
-    app:cardUseCompatPadding="true"
-    app:cardPreventCornerOverlap="true">
+    app:cardUseCompatPadding="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,8 +16,9 @@
         android:padding="12dp"
         android:gravity="center_vertical">
 
+        <!-- FOTO DEL ALUMNO -->
         <ImageView
-            android:id="@+id/foto"
+            android:id="@+id/imgAlumno"
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_marginEnd="12dp"
@@ -29,6 +28,7 @@
             android:background="@drawable/circulo_fondo"
             android:padding="4dp"/>
 
+        <!-- INFORMACIÓN PRINCIPAL -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -36,13 +36,22 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/txtAlumnoNombre"
+                android:id="@+id/txtNombre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/strNombreA"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtDomicilio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dirección del alumno"
+                android:textColor="@color/dark_gray"
+                android:textSize="14sp"
+                android:layout_marginTop="2dp"/>
 
             <TextView
                 android:id="@+id/txtCarrera"
@@ -54,6 +63,7 @@
                 android:layout_marginTop="2dp"/>
         </LinearLayout>
 
+        <!-- MATRÍCULA -->
         <TextView
             android:id="@+id/txtMatricula"
             android:layout_width="wrap_content"
@@ -63,4 +73,5 @@
             android:textSize="12sp"
             android:textStyle="bold"/>
     </LinearLayout>
+
 </androidx.cardview.widget.CardView>

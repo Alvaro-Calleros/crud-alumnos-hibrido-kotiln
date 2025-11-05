@@ -5,43 +5,75 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
+import android.widget.SearchView
+import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.appunidad02_43_2025_calleros.database.Alumno
+import com.example.appunidad02_43_2025_calleros.database.AlumnoDB
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-
-private lateinit var btnAgregarAlumno : FloatingActionButton
 
 class ListaFragment : Fragment() {
 
+    private lateinit var btnAgregarAlumno: FloatingActionButton
+    private lateinit var adapter: DbAdapter
+    private lateinit var rcvLista: RecyclerView
+    private lateinit var listaAlumno: ArrayList<Alumno>
+    private lateinit var srv: SearchView
+    private lateinit var db: AlumnoDB
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         val view = inflater.inflate(R.layout.fragment_lista, container, false)
-
-        iniciarComponentes(view)
-        eventosClic()
-
+        initComponent(view)
+        eventClick()
         return view
     }
 
-
-    fun iniciarComponentes(view : View){
+    private fun initComponent(view: View) {
         btnAgregarAlumno = view.findViewById(R.id.btnAgregarAlumno)
+        srv = view.findViewById(R.id.srvAlumnos)
+        rcvLista = view.findViewById(R.id.recId)
 
+        listaAlumno = ArrayList()
+        db = AlumnoDB(requireContext())
+
+        rcvLista.layoutManager = LinearLayoutManager(requireContext())
+        adapter = DbAdapter(listaAlumno, requireContext())
+        rcvLista.adapter = adapter
+
+        cargarAlumnos()
     }
 
-    fun eventosClic(){
-        btnAgregarAlumno.setOnClickListener{
+    private fun eventClick() {
+        btnAgregarAlumno.setOnClickListener {
             cambiarFragment(AlumnosFragment())
         }
     }
 
-    public fun cambiarFragment(fragment: Fragment){
-        parentFragmentManager.beginTransaction().replace(R.id.frmContenedor, fragment).addToBackStack(null).commit()
+    private fun cargarAlumnos() {
+        try {
+            db.openDataBase()
+            val alumnosDB = db.leerTodos()
+            db.close()
 
+            listaAlumno.clear()
+            listaAlumno.addAll(alumnosDB)
+            adapter.actualizarLista(listaAlumno)
 
-
+            Toast.makeText(requireContext(), "Lista actualizada (${listaAlumno.size})", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "Error al cargar alumnos: ${e.message}", Toast.LENGTH_LONG).show()
+            e.printStackTrace()
+        }
     }
 
+    private fun cambiarFragment(fragment: Fragment) {
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.frmContenedor, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
 }
