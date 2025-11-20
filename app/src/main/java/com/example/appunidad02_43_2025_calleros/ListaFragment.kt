@@ -50,7 +50,34 @@ class ListaFragment : Fragment() {
     private fun eventClick() {
         btnAgregarAlumno.setOnClickListener {
             cambiarFragment(AlumnosFragment())
+            true
         }
+
+        adapter.setOnClickListener (View.OnClickListener{
+            val pos : Int = rcvLista.getChildLayoutPosition(it)
+            val alumno : Alumno = listaAlumno[pos]
+
+            val bundle = Bundle().apply {
+                putSerializable("miAlumno", alumno)
+            }
+
+            val AlumnoFragment = AlumnosFragment()
+            AlumnoFragment.arguments = bundle
+
+            parentFragmentManager.beginTransaction().replace(R.id.frmContenedor,
+                AlumnoFragment).addToBackStack(null).commit()
+        })
+
+        srv.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return false
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                adapter.filter.filter(newText)
+                return true
+            }
+        })
     }
 
     private fun cargarAlumnos() {

@@ -67,8 +67,21 @@ class AlumnosFragment : Fragment() {
         txtFoto = view.findViewById(R.id.txtFoto)
         imgFoto = view.findViewById(R.id.imgAlumno)
 
+        AlumnoFromListFragment()
     }
+    fun AlumnoFromListFragment() {
+        val alumnoLista = arguments?.getSerializable("miAlumno") as? Alumno
 
+
+        alumnoLista?.let {
+            Toast.makeText(requireContext(), alumnoLista.nombre.toString(), Toast.LENGTH_SHORT).show()
+            txtMatricula.setText(alumnoLista.matricula)
+            txtNombre.setText(alumnoLista.nombre)
+            txtDomicilio.setText(alumnoLista.domicilio)
+            txtEspecialidad.setText(alumnoLista.especialidad)
+            txtFoto.setText(alumnoLista.foto.toString())
+        }
+    }
     fun eventosclic(){
         //boton Guardar
         btnGuardar.setOnClickListener{
@@ -261,6 +274,7 @@ class AlumnosFragment : Fragment() {
             txtFoto.text = imgFoto.tag?.toString()
         }
     }
+
 
     // Funcion Auxiliar para no mostrar el link completo de la foto a partir de los 15 caracteres por temas de espacio,
     // La voy a implementar despues
