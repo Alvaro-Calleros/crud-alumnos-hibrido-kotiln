@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.appunidad02_43_2025_calleros.database.Alumno
 import com.example.appunidad02_43_2025_calleros.database.AlumnoDB
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class ListaFragment : Fragment() {
@@ -55,7 +56,7 @@ class ListaFragment : Fragment() {
 
         adapter.setOnClickListener (View.OnClickListener{
             val pos : Int = rcvLista.getChildLayoutPosition(it)
-            val alumno : Alumno = listaAlumno[pos]
+            val alumno : Alumno = adapter.getAlumno(pos)
 
             val bundle = Bundle().apply {
                 putSerializable("miAlumno", alumno)
@@ -63,7 +64,8 @@ class ListaFragment : Fragment() {
 
             val AlumnoFragment = AlumnosFragment()
             AlumnoFragment.arguments = bundle
-
+            val bottom = requireActivity().findViewById<BottomNavigationView>(R.id.btnNavegador)
+            bottom.menu.findItem(R.id.btnAlumnos).isChecked = true
             parentFragmentManager.beginTransaction().replace(R.id.frmContenedor,
                 AlumnoFragment).addToBackStack(null).commit()
         })
@@ -79,7 +81,9 @@ class ListaFragment : Fragment() {
             }
         })
     }
-
+    fun getItem(position : Int): Alumno {
+        return listaAlumno[position]
+    }
     private fun cargarAlumnos() {
         try {
             db.openDataBase()

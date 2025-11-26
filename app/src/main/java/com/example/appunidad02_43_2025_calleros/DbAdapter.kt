@@ -51,6 +51,9 @@ class DbAdapter(
     override fun onClick(v: View?) {
         listener?.onClick(v)
     }
+    fun getAlumno(position: Int): Alumno {
+        return listaAlumno[position]
+    }
 
     fun actualizarLista(lista: ArrayList<Alumno>) {
         listaAlumno = lista

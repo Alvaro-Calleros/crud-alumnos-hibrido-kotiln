@@ -35,7 +35,7 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="450dp"
             android:id="@+id/recId"/>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton

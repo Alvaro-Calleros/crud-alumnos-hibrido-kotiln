@@ -79,7 +79,16 @@ class AlumnosFragment : Fragment() {
             txtNombre.setText(alumnoLista.nombre)
             txtDomicilio.setText(alumnoLista.domicilio)
             txtEspecialidad.setText(alumnoLista.especialidad)
-            txtFoto.setText(alumnoLista.foto.toString())
+            txtFoto.setText(alumnoLista.foto.toString())    
+
+            Glide.with(requireContext())
+                .load(alumnoLista.foto)
+                .error(R.drawable.alumno)
+                .apply(RequestOptions().override(100, 100))
+                .into(imgFoto)
+            imgFoto.tag = alumnoLista.foto
+            txtFoto.setText(imgFoto.tag?.toString())
+
         }
     }
     fun eventosclic(){
@@ -248,7 +257,7 @@ class AlumnosFragment : Fragment() {
         }
         imgFoto.setOnClickListener(View.OnClickListener {
             val intent = Intent(Intent.ACTION_PICK)
-            intent.type = "image/*" // Nota: el PDF usa "image/ ", pero "image/*" es el estándar para cualquier tipo de imagen.
+            intent.type = "image/*"
             startActivityForResult(intent, PICK_IMAGE_REQUEST)
         })
         btnLimpiar.setOnClickListener {
