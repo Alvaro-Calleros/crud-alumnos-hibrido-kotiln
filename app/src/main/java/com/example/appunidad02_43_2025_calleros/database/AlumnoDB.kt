@@ -16,7 +16,9 @@ class AlumnoDB(private val context: Context) {
         DefinirTabla.Alumnos.NOMBRE,
         DefinirTabla.Alumnos.DOMICILIO,
         DefinirTabla.Alumnos.ESPECIALIDAD,
-        DefinirTabla.Alumnos.FOTO
+        DefinirTabla.Alumnos.FOTO,
+        DefinirTabla.Alumnos.FIREBASE_ID,
+        DefinirTabla.Alumnos.PENDIENTE_SYNC
 
     )
 
@@ -25,24 +27,28 @@ class AlumnoDB(private val context: Context) {
     }
 
     fun insertarAlumno(alumno: Alumno) : Long{
-
         val value = ContentValues().apply{
             put(DefinirTabla.Alumnos.MATRICULA, alumno.matricula)
             put(DefinirTabla.Alumnos.NOMBRE, alumno.nombre)
             put(DefinirTabla.Alumnos.DOMICILIO, alumno.domicilio)
             put(DefinirTabla.Alumnos.ESPECIALIDAD, alumno.especialidad)
             put(DefinirTabla.Alumnos.FOTO, alumno.foto)
+
+            put(DefinirTabla.Alumnos.FIREBASE_ID, alumno.firebaseId)
+            put(DefinirTabla.Alumnos.PENDIENTE_SYNC, if(alumno.pendienteSincronizacion) 1 else 0)
         }
         return db.insert(DefinirTabla.Alumnos.TABLA,null, value)
     }
     fun actualizarAlumno(alumno: Alumno, id : Int) : Int{
-
         val value = ContentValues().apply{
             put(DefinirTabla.Alumnos.MATRICULA, alumno.matricula)
             put(DefinirTabla.Alumnos.NOMBRE, alumno.nombre)
             put(DefinirTabla.Alumnos.DOMICILIO, alumno.domicilio)
             put(DefinirTabla.Alumnos.ESPECIALIDAD, alumno.especialidad)
             put(DefinirTabla.Alumnos.FOTO, alumno.foto)
+
+            put(DefinirTabla.Alumnos.FIREBASE_ID, alumno.firebaseId)
+            put(DefinirTabla.Alumnos.PENDIENTE_SYNC, if(alumno.pendienteSincronizacion) 1 else 0)
         }
         return db.update(DefinirTabla.Alumnos.TABLA, value, "${DefinirTabla.Alumnos.ID} = ?",
             arrayOf(id.toString())
@@ -54,7 +60,6 @@ class AlumnoDB(private val context: Context) {
     }
 
     fun mostrarAlumno (cursor: Cursor) : Alumno{
-
         if (!cursor.isAfterLast){
             return Alumno().apply {
                 id = cursor.getInt(0)
@@ -63,6 +68,9 @@ class AlumnoDB(private val context: Context) {
                 domicilio = cursor.getString(3)
                 especialidad = cursor.getString(4)
                 foto = cursor.getString(5)
+
+                firebaseId = cursor.getString(6)
+                pendienteSincronizacion = cursor.getInt(7) == 1
             }
         } else {
             return Alumno()
