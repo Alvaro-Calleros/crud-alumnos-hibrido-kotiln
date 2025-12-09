@@ -1,25 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AcercaFragment">
+    android:orientation="vertical"
+    android:background="#F5F5F5"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Acerca de Mí"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:background="#2196F3"
+        android:padding="20dp"
+        android:gravity="center"/>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/fondoAcercaDe">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:gravity="center_horizontal">
 
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/tvMatricula"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/stracercade"
-            android:textSize="30sp"
-            android:textAlignment="center"
-            android:background="@color/black"
-            android:textColor="@color/white">
+            android:text="Matrícula: Matrícula"
+            android:textColor="#3F51B5"
+            android:layout_marginBottom="8dp"/>
 
-        </TextView>
+        <TextView
+            android:id="@+id/tvNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nombre: Nombre"
+            android:textColor="#3F51B5"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvEspecialidad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Especialidad: Carrera"
+            android:textColor="#3F51B5"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvDomicilio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Domicilio: Domicilio"
+            android:textColor="#3F51B5"
+            android:layout_marginBottom="20dp"/>
+
+        <ImageView
+            android:id="@+id/ivPerfil"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@drawable/alumno"
+            android:background="@android:drawable/radiobutton_off_background"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mi Información QR"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="10dp"/>
+
+        <ImageView
+            android:id="@+id/ivCodigoQr"
+            android:layout_width="250dp"
+            android:layout_height="250dp"
+            android:src="@drawable/alumno"
+            android:background="#FFFFFF"
+            android:padding="10dp"/>
+
     </LinearLayout>
 
-</FrameLayout>
+</LinearLayout>
