@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "569441819688",
+    "project_id": "crudalumnoscalleros",
+    "storage_bucket": "crudalumnoscalleros.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:569441819688:android:853c447337602e4911e91d",
+        "android_client_info": {
+          "package_name": "com.example.appunidad02_43_2025_calleros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBo0EvIMRDf2d-UogN1ExchaZkOqE32E8k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
