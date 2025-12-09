@@ -13,6 +13,7 @@ import com.google.gson.Gson
 import com.journeyapps.barcodescanner.BarcodeEncoder
 import com.google.zxing.BarcodeFormat
 
+
 class AcercaFragment : Fragment() {
 
     private lateinit var tvMatricula: TextView
@@ -51,7 +52,7 @@ class AcercaFragment : Fragment() {
                 nombre = "Alvaro Calleros Sanchez"
                 especialidad = "Ing. Tecnologias e Innovacion"
                 domicilio = "Real Del valle coto 13"
-                foto = ""
+                foto = "https://res.cloudinary.com/db184l998/image/upload/v1765306482/alvaro_nhdn3m.png"
             }
 
             tvMatricula.text = "Matrícula: ${miAlumno.matricula}"

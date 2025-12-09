@@ -60,7 +60,7 @@
             android:id="@+id/ivPerfil"
             android:layout_width="150dp"
             android:layout_height="150dp"
-            android:src="@drawable/alumno"
+            android:src="@drawable/alvaro"
             android:background="@android:drawable/radiobutton_off_background"
             android:layout_marginBottom="20dp"/>
 
@@ -76,7 +76,6 @@
             android:id="@+id/ivCodigoQr"
             android:layout_width="250dp"
             android:layout_height="250dp"
-            android:src="@drawable/alumno"
             android:background="#FFFFFF"
             android:padding="10dp"/>
 
