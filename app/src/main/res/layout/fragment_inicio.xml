@@ -8,7 +8,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/fondoInicio">
+        android:background="@color/fondoInicio"
+        android:orientation="vertical">
 
         <TextView
             android:layout_width="match_parent"
@@ -17,9 +18,31 @@
             android:textSize="30sp"
             android:textAlignment="center"
             android:background="@color/black"
-            android:textColor="@color/white">
+            android:textColor="@color/white"
+            android:layout_marginBottom="50dp">
 
         </TextView>
+        <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/fondoInicio"
+        android:orientation="vertical"
+        android:layout_marginTop="200dp"
+        android:gravity="center">
+            <Button
+                android:id="@+id/btnEscanearQr"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Escanear Código QR"
+                android:textSize="18sp"
+                android:padding="15dp"
+                android:gravity="center"
+                android:backgroundTint="#673AB7"
+                android:textColor="@android:color/white"
+                android:drawableLeft="@android:drawable/ic_menu_camera"
+                android:drawablePadding="10dp"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </FrameLayout>
