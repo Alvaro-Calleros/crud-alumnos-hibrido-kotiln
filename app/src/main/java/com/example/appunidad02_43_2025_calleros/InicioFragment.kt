@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import com.example.appunidad02_43_2025_calleros.database.Alumno
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.gson.Gson
@@ -15,13 +16,11 @@ import com.journeyapps.barcodescanner.ScanOptions
 
 class InicioFragment : Fragment() {
 
-    // 1. Declaración de variables
     private lateinit var btnEscanear: Button
 
-    // 2. Launcher del Escáner
     private val barcodeLauncher = registerForActivityResult(ScanContract()) { result ->
         if (result.contents != null) {
-            procesarYRedireccionar(result.contents)
+            procesarDatosYConfirmar(result.contents)
         } else {
             Toast.makeText(requireContext(), "Escaneo cancelado", Toast.LENGTH_SHORT).show()
         }
@@ -48,47 +47,73 @@ class InicioFragment : Fragment() {
             options.setPrompt("Escanea el QR del Alumno")
             options.setCameraId(0)
             options.setBeepEnabled(true)
-            options.setOrientationLocked(true) // Recuerda que forzamos portrait en Manifest
-
+            options.setOrientationLocked(true)
             barcodeLauncher.launch(options)
         }
     }
 
-    private fun procesarYRedireccionar(jsonString: String) {
+    private fun procesarDatosYConfirmar(jsonString: String) {
         try {
             val gson = Gson()
             val alumnoEscaneado = gson.fromJson(jsonString, Alumno::class.java)
 
-            // Validamos mínimamente
             if (!alumnoEscaneado.matricula.isNullOrEmpty()) {
-
-                // PREPARAMOS LA NAVEGACIÓN HACIA ALUMNOSFRAGMENT
-                val fragmentAlumnos = AlumnosFragment()
-
-                // Empaquetamos el objeto igual que lo haces en ListaFragment
-                val bundle = Bundle().apply {
-                    putSerializable("miAlumno", alumnoEscaneado)
-                }
-                fragmentAlumnos.arguments = bundle
-
-                // Opcional: Actualizar visualmente el menú inferior (BottomNav) para que se ilumine "Alumnos"
-                val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.btnNavegador)
-                bottomNav.menu.findItem(R.id.btnAlumnos).isChecked = true
-
-                // Ejecutamos la transacción (Cambio de pantalla)
-                parentFragmentManager.beginTransaction()
-                    .replace(R.id.frmContenedor, fragmentAlumnos)
-                    .addToBackStack(null)
-                    .commit()
-
-                Toast.makeText(requireContext(), "QR Leído. Redireccionando...", Toast.LENGTH_SHORT).show()
-
+                mostrarDialogoConfirmacion(alumnoEscaneado)
             } else {
-                Toast.makeText(requireContext(), "QR inválido", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "El QR no contiene datos válidos", Toast.LENGTH_SHORT).show()
             }
+
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(requireContext(), "Error al procesar QR", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Error al leer el formato del QR", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun mostrarDialogoConfirmacion(alumno: Alumno) {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setTitle("Validar Datos Escaneados")
+
+        val mensaje = """
+            Matrícula: ${alumno.matricula}
+            Nombre: ${alumno.nombre}
+            Carrera: ${alumno.especialidad}
+            Domicilio: ${alumno.domicilio}
+            
+            ¿Deseas cargar estos datos?
+        """.trimIndent()
+
+        builder.setMessage(mensaje)
+
+        builder.setPositiveButton("Validar y Cargar") { dialog, _ ->
+            redireccionarAFormulario(alumno)
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancelar") { dialog, _ ->
+            Toast.makeText(requireContext(), "Operación cancelada", Toast.LENGTH_SHORT).show()
+            dialog.dismiss()
+        }
+
+        val dialog = builder.create()
+        dialog.show()
+    }
+
+    private fun redireccionarAFormulario(alumno: Alumno) {
+        val fragmentAlumnos = AlumnosFragment()
+
+        val bundle = Bundle().apply {
+            putSerializable("miAlumno", alumno)
+        }
+        fragmentAlumnos.arguments = bundle
+
+        val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.btnNavegador)
+        bottomNav.menu.findItem(R.id.btnAlumnos).isChecked = true
+
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.frmContenedor, fragmentAlumnos)
+            .addToBackStack(null)
+            .commit()
+
+        Toast.makeText(requireContext(), "Datos cargados en formulario", Toast.LENGTH_SHORT).show()
     }
 }
